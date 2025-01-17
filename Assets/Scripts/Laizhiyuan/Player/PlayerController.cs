@@ -51,4 +51,22 @@ public class PlayerController : MonoBehaviour ,IPlayer
         return hit2D.collider!= null;
     }
     private bool CheckInput(KeyCode keyCode)=>Input.GetKeyDown(keyCode);
+
+    private void OnTriggerEnter2D(Collider2D other) {
+        if(other.gameObject.layer == LayerMask.NameToLayer("SceneItem"))
+        {
+            ISceneItem sceneItem = other.gameObject.GetComponent<ISceneItem>();
+            if(sceneItem != null)
+            {
+                if(sceneItem.effectSelf)
+                {
+                    sceneItem.OnGet(this);
+                }
+                else
+                {
+                    //sceneItem.OnGet();
+                }
+            }
+        }
+    }
 }
