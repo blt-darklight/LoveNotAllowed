@@ -9,6 +9,6 @@ EditorBuildSettings:
     path: Assets/Scenes/start.unity
     guid: 17aa6d35b5765b247915f3973ef33010
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/GameScene.unity
+    guid: 7fbd4021f18ca3d47aa628c1c44efbb8
   m_configObjects: {}
