@@ -8,7 +8,11 @@ public class PlayerController : MonoBehaviour ,IPlayer
     private int currentJumpCount;
     [SerializeField] private PlayerInputMapperSO inputMapper;
     [SerializeField] private PlayerDataSO playerData;
+
+    PlayerDataSO IPlayer.playerData => playerData;
+
     // Start is called before the first frame update
+
     void Start()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
@@ -67,6 +71,21 @@ public class PlayerController : MonoBehaviour ,IPlayer
                     //sceneItem.OnGet();
                 }
             }
+        }
+    }
+}
+
+public static class PlayerControllerExtension
+{
+    public static IPlayer GetAnotherPlayer(this IPlayer player)
+    {
+        if((player as PlayerController).gameObject.name == "Player2")
+        {
+            return GameObject.Find("Player1").GetComponent<IPlayer>();
+        }
+        else
+        {
+            return GameObject.Find("Player2").GetComponent<IPlayer>();
         }
     }
 }

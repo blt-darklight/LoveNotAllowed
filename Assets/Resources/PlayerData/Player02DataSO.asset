@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 95e430681cf607d429d2330721c90228, type: 3}
-  m_Name: PlayerDataSO
+  m_Name: Player02DataSO
   m_EditorClassIdentifier: 
   moveSpeed: 5
   jumpForce: 15

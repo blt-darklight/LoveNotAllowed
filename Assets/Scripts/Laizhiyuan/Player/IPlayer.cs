@@ -7,5 +7,5 @@ using UnityEngine;
 /// </summary>
 public interface IPlayer
 {
-
+    PlayerDataSO playerData { get; }
 }
