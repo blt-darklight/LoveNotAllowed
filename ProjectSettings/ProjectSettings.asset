@@ -743,7 +743,7 @@ PlayerSettings:
     PS5: DOTWEEN
     QNX: DOTWEEN
     Stadia: DOTWEEN
-    Standalone: CROSS_PLATFORM_INPUT;DOTWEEN
+    Standalone: CROSS_PLATFORM_INPUT;DOTWEEN;DOTWEEN_ENABLED
     VisionOS: DOTWEEN
     WebGL: DOTWEEN
     Windows Store Apps: MOBILE_INPUT;DOTWEEN
