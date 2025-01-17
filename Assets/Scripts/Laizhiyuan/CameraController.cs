@@ -12,7 +12,8 @@ public class CameraController : MonoBehaviour
     //相机视野大小
     [SerializeField] private float cameraViewSize = 5;
     //相机视野偏移量
-    [SerializeField] private Vector2 cameraViewOffset;
+    [SerializeField] private Vector2 cameraViewOffset = Vector2.zero;
+    [SerializeField] private float cameraMoveSpeed = 1;
     private Camera cam;
     //当相机处于跟随位置时，才开始跟随
     private bool readyToFollow = false;
@@ -34,6 +35,22 @@ public class CameraController : MonoBehaviour
                 transform.position = 
                 new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y, transform.position.z);
             }
+            else
+            {
+                float dis = Vector2.Distance(new Vector2(transform.position.x,transform.position.y),
+                new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y));
+                if(dis < 0.01f)
+                {
+                    readyToFollow = true;
+                }
+                else
+                {
+                    transform.position =
+                    Vector3.Lerp(transform.position,
+                    new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y, transform.position.z),
+                    Time.deltaTime * cameraMoveSpeed);
+                }
+            }
         }
     }
 
@@ -50,18 +67,9 @@ public class CameraController : MonoBehaviour
 
     public void SetTarget(Transform target)
     {
-        float dis = Vector3.Distance(transform.position,new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y, transform.position.z));
-        if(this.target != target || dis > 0.1f)
+        if(this.target != target)
         {
-            readyToFollow = false;
             this.target = target;
-            DOTween.To(()=>transform.position,
-            x=>transform.position = x,
-            new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y, transform.position.z),
-            1f).OnComplete(()=>
-            {
-                readyToFollow = true;
-            });
         }
     }
 
