@@ -36,6 +36,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
             }
         }
         //rigidbody2D.AddForce(Vector2.right * playerData.moveSpeed * Time.deltaTime,ForceMode2D.Force);
+        //没触碰到墙壁就一直往前移动
         if(!CheckIsOnWall())
         {
             transform.position += Vector3.right * playerData.moveSpeed * Time.deltaTime;
@@ -51,25 +52,24 @@ public class PlayerController : MonoBehaviour ,IPlayer
         return hit2D.collider != null;
     }
     public bool CheckIsOnWall(){
-        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.5f,0.2f),0,Vector2.right,0.5f,LayerMask.GetMask("Ground"));
+        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.5f,1.8f),0,Vector2.right,0.3f,LayerMask.GetMask("Ground"));
         return hit2D.collider!= null;
     }
     private bool CheckInput(KeyCode keyCode)=>Input.GetKeyDown(keyCode);
 
     private void OnTriggerEnter2D(Collider2D other) {
+        //当触碰到场景道具的时候
+        //根据传入的对象使用场景道具
         if(other.gameObject.layer == LayerMask.NameToLayer("SceneItem"))
         {
             ISceneItem sceneItem = other.gameObject.GetComponent<ISceneItem>();
             if(sceneItem != null)
             {
                 if(sceneItem.effectSelf)
-                {
                     sceneItem.OnGet(this);
-                }
                 else
-                {
-                    //sceneItem.OnGet();
-                }
+                    //获取出自己之外的另一个玩家
+                    sceneItem.OnGet(this.GetAnotherPlayer());
             }
         }
     }
