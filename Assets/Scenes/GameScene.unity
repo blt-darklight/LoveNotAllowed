@@ -133,7 +133,7 @@ GameObject:
   - component: {fileID: 187362192}
   - component: {fileID: 187362193}
   - component: {fileID: 187362194}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Square (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -330,7 +330,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 659951329}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u5E73\u53F0"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -484,6 +484,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f37c5f025e9624cbdde093bfbac5ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFollow: 1
+  target: {fileID: 1650709286}
+  cameraViewSize: 5
+  cameraViewOffset: {x: 0, y: 0}
+  cameraMoveSpeed: 5
 --- !u!1 &1126259656
 GameObject:
   m_ObjectHideFlags: 0
@@ -526,7 +531,7 @@ GameObject:
   - component: {fileID: 1267076557}
   - component: {fileID: 1267076558}
   - component: {fileID: 1267076559}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Square
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -657,7 +662,7 @@ GameObject:
   - component: {fileID: 1324833368}
   - component: {fileID: 1324833367}
   - component: {fileID: 1324833369}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: "\u5E73\u53F0"
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -789,7 +794,8 @@ GameObject:
   - component: {fileID: 1533654306}
   - component: {fileID: 1533654305}
   - component: {fileID: 1533654304}
-  m_Layer: 0
+  - component: {fileID: 1533654308}
+  m_Layer: 13
   m_Name: Player02
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -845,8 +851,8 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_AngularDrag: 0
+  m_GravityScale: 5
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -920,12 +926,26 @@ Transform:
   m_GameObject: {fileID: 1533654303}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 8.4, y: 12.24, z: 0}
+  m_LocalPosition: {x: -5.93, y: 2.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 882184671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1533654308
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1533654303}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 750721d32208b4b4db7db2e34fc0948d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inputMapper: {fileID: 11400000, guid: 0b6f389e5cd696c4abf97413a99a1a74, type: 2}
+  playerData: {fileID: 11400000, guid: d74737d41adcfe549b1439ed15cc4e3a, type: 2}
 --- !u!1 &1650709284
 GameObject:
   m_ObjectHideFlags: 0
@@ -938,7 +958,8 @@ GameObject:
   - component: {fileID: 1650709285}
   - component: {fileID: 1650709287}
   - component: {fileID: 1650709288}
-  m_Layer: 0
+  - component: {fileID: 1650709289}
+  m_Layer: 13
   m_Name: Player01
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1007,7 +1028,7 @@ Transform:
   m_GameObject: {fileID: 1650709284}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -5.72, y: 12.2, z: 0}
+  m_LocalPosition: {x: -8.34, y: 2.33, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1027,8 +1048,8 @@ Rigidbody2D:
   m_UseAutoMass: 0
   m_Mass: 1
   m_LinearDrag: 0
-  m_AngularDrag: 0.05
-  m_GravityScale: 1
+  m_AngularDrag: 0
+  m_GravityScale: 5
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
@@ -1075,6 +1096,20 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 2}
   m_Direction: 0
+--- !u!114 &1650709289
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1650709284}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 750721d32208b4b4db7db2e34fc0948d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  inputMapper: {fileID: 11400000, guid: c1c736e3284ee22439fcf8c8f4f266e0, type: 2}
+  playerData: {fileID: 11400000, guid: d74737d41adcfe549b1439ed15cc4e3a, type: 2}
 --- !u!1 &1742471479
 GameObject:
   m_ObjectHideFlags: 0
@@ -1296,7 +1331,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1886941232
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1325,7 +1360,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1886941231}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 787415ac9ca13cc4faca0de632ac60f9, type: 3}
+  m_Script: {fileID: 11500000, guid: 7414dfe228cd8bb4689f5ecb7aeaf29e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   fadetime: 1
@@ -1463,6 +1498,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f37c5f025e9624cbdde093bfbac5ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  isFollow: 1
+  target: {fileID: 1533654307}
+  cameraViewSize: 5
+  cameraViewOffset: {x: 0, y: 0}
+  cameraMoveSpeed: 5
 --- !u!1 &1978852108
 GameObject:
   m_ObjectHideFlags: 0

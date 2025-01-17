@@ -1,0 +1,54 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class PlayerController : MonoBehaviour ,IPlayer
+{
+    private Rigidbody2D rigidbody2D;
+    private int currentJumpCount;
+    [SerializeField] private PlayerInputMapperSO inputMapper;
+    [SerializeField] private PlayerDataSO playerData;
+    // Start is called before the first frame update
+    void Start()
+    {
+        rigidbody2D = GetComponent<Rigidbody2D>();
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        if(CheckInput(inputMapper.jumpKey) && currentJumpCount > 0)
+        {
+            if(currentJumpCount != playerData.jumpCount)
+            {
+                rigidbody2D.velocity = new Vector2(rigidbody2D.velocity.x,0);
+            }
+            currentJumpCount--;
+            rigidbody2D.AddForce(Vector2.up * playerData.jumpForce,ForceMode2D.Impulse);
+        }
+        else{
+            if(CheckIsOnGround() && Mathf.Abs(rigidbody2D.velocity.y) < 0.01f){
+                currentJumpCount = playerData.jumpCount;
+            }
+        }
+        //rigidbody2D.AddForce(Vector2.right * playerData.moveSpeed * Time.deltaTime,ForceMode2D.Force);
+        if(!CheckIsOnWall())
+        {
+            transform.position += Vector3.right * playerData.moveSpeed * Time.deltaTime;
+        }
+    }
+    public void SetInputMapper(PlayerInputMapperSO inputMapper)
+    {
+        this.inputMapper = inputMapper;
+    }
+    public bool CheckIsOnGround()
+    {
+        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.2f,0.5f),0,Vector2.down,1f,LayerMask.GetMask("Ground"));
+        return hit2D.collider != null;
+    }
+    public bool CheckIsOnWall(){
+        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.5f,0.2f),0,Vector2.right,0.5f,LayerMask.GetMask("Ground"));
+        return hit2D.collider!= null;
+    }
+    private bool CheckInput(KeyCode keyCode)=>Input.GetKeyDown(keyCode);
+}
