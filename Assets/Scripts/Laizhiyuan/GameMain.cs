@@ -1,11 +1,13 @@
 using System.Collections;
 using System.Collections.Generic;
+using BrunoMikoski.AnimationSequencer;
 using UnityEngine;
 using UnityEngine.Playables;
 
 public class GameMain : MonoBehaviour
 {
-    public Material material;
+    public static bool gameEnd = false;
+    public static string winPlayer = "";
     private bool waitForConfrim = false;
     // Start is called before the first frame update
     void Start()
@@ -37,7 +39,9 @@ public class GameMain : MonoBehaviour
         waitForConfrim = true;
     }
 
-    private void OnRenderImage(RenderTexture src, RenderTexture dest) {
-        Graphics.Blit(src, dest,material);
+    public void ShowWinner()
+    {
+        GameObject winner = GameObject.Find(GameMain.winPlayer == "Player01"?"Op2Red":"Op2Yellow");
+        winner.GetComponent<AnimationSequencerController>().Play();
     }
 }

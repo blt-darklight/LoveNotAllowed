@@ -24,6 +24,12 @@ public class PlayerController : MonoBehaviour ,IPlayer
     // Update is called once per frame
     void Update()
     {
+        if(GameMain.gameEnd)
+        {
+            rigidbody2D.velocity = Vector2.zero;
+            rigidbody2D.gravityScale = 0;
+            return;
+        }
         if(inputMapper == null) return;
         if(CheckInput(inputMapper.jumpKey) && currentJumpCount > 0 && !playerData.isStiff)
         {
