@@ -14,7 +14,7 @@ public class Happly : MonoBehaviour, ISceneItem
         {
             player.playerData.moveSpeed = x;
         }, 1);
-        player.playerData.moveSpeed *= 5;
+        player.playerData.moveSpeed += 10;
         Debug.Log("使用道具后 移动:" + player.playerData.moveSpeed);
     }
 }

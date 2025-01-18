@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class Thunder : MonoBehaviour, ISceneItem
 {
-    public bool effectSelf => true;
+    public bool effectSelf => false;
 
     public void OnGet(IPlayer player)
     {
@@ -16,11 +16,11 @@ public class Thunder : MonoBehaviour, ISceneItem
                 player.playerData.isStiff = false;
             }, 1);
             player.playerData.isStiff = true;
-            Debug.Log("使用道具后 僵直:" + player.playerData.isStiff);
+            //Debug.Log("使用道具后 僵直:" + player.playerData.isStiff);
         }
         else
         {
-            Debug.Log("无敌未触发");
+            //Debug.Log("无敌未触发");
         }
     }
 }
