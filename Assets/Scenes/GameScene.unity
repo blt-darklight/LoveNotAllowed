@@ -284,6 +284,7 @@ Transform:
   m_Children:
   - {fileID: 1114327888}
   - {fileID: 1900987950}
+  - {fileID: 2108856928}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &549156381
@@ -543,6 +544,7 @@ Transform:
   m_Children:
   - {fileID: 1650709286}
   - {fileID: 1533654307}
+  - {fileID: 1316393744}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &890678368
@@ -772,8 +774,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f37c5f025e9624cbdde093bfbac5ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isFollow: 0
-  target: {fileID: 0}
+  isFollow: 1
+  target: {fileID: 1650709286}
   cameraViewSize: 5
   cameraViewOffset: {x: 0, y: 0}
   cameraMoveSpeed: 5
@@ -2499,7 +2501,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1533654303}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 750721d32208b4b4db7db2e34fc0948d, type: 3}
   m_Name: 
@@ -3320,8 +3322,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b4f37c5f025e9624cbdde093bfbac5ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  isFollow: 0
-  target: {fileID: 0}
+  isFollow: 1
+  target: {fileID: 1533654307}
   cameraViewSize: 5
   cameraViewOffset: {x: 0, y: 0}
   cameraMoveSpeed: 5
