@@ -28,5 +28,11 @@ public class BeWorried : MonoBehaviour, ISceneItem
         {
             Debug.Log("无敌或距离过大未触发");
         }
+
+
     }
+
+ 
+    
+
 }
