@@ -14,8 +14,6 @@ public class CameraController : MonoBehaviour
     //相机视野偏移量
     [SerializeField] private Vector2 cameraViewOffset = Vector2.zero;
     [SerializeField] private float cameraMoveSpeed = 1;
-    //相机位置约束
-    [SerializeField] private BoxCollider2D cameraConstraint;
     private Camera cam;
     //当相机处于跟随位置时，才开始跟随
     private bool readyToFollow = false;
@@ -33,8 +31,8 @@ public class CameraController : MonoBehaviour
         {
             if(readyToFollow)
             {
-                float cameraYMin = cameraConstraint.offset.y - cameraConstraint.size.y/2;
-                float cameraYMax = cameraConstraint.offset.y + cameraConstraint.size.y/2;
+                float cameraYMin = CameraConstraint.YMin;
+                float cameraYMax = CameraConstraint.YMax;
                 //相机跟随目标
                 if(transform.position.y > cameraYMin && transform.position.y < cameraYMax){
                     transform.position = 

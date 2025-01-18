@@ -17,6 +17,10 @@ public class PlayerDataSO : ScriptableObject
     /// 僵直
     /// </summary>
     public bool isStiff;
+    /// <summary>
+    /// 是否是重新开始
+    /// </summary>
+    public bool isRestart;
 
     public void CopyFrom(PlayerDataSO playerData)
     {

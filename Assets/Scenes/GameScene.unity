@@ -779,7 +779,6 @@ MonoBehaviour:
   cameraViewSize: 5
   cameraViewOffset: {x: 0, y: 0}
   cameraMoveSpeed: 5
-  cameraConstraint: {fileID: 2108856929}
 --- !u!1 &1122275191
 GameObject:
   m_ObjectHideFlags: 0
@@ -1629,7 +1628,7 @@ GameObject:
   - component: {fileID: 1316393744}
   - component: {fileID: 1316393745}
   m_Layer: 15
-  m_Name: DeadArea
+  m_Name: DeadLine
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1650,51 +1649,19 @@ Transform:
   m_Children: []
   m_Father: {fileID: 882184671}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &1316393745
-BoxCollider2D:
+--- !u!114 &1316393745
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1316393743}
   m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 70.91127, y: -1.2928891}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 168.70624, y: 3.5857782}
-  m_EdgeRadius: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 12b59793897eefc42ac7a19627444831, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yPos: -6.06
 --- !u!1 &1322824952
 GameObject:
   m_ObjectHideFlags: 0
@@ -2527,7 +2494,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputMapper: {fileID: 11400000, guid: 0b6f389e5cd696c4abf97413a99a1a74, type: 2}
-  playerData: {fileID: 11400000, guid: d74737d41adcfe549b1439ed15cc4e3a, type: 2}
+  playerDataTemplate: {fileID: 11400000, guid: d74737d41adcfe549b1439ed15cc4e3a, type: 2}
 --- !u!1 &1621046992
 GameObject:
   m_ObjectHideFlags: 0
@@ -2822,7 +2789,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   inputMapper: {fileID: 11400000, guid: c1c736e3284ee22439fcf8c8f4f266e0, type: 2}
-  playerData: {fileID: 11400000, guid: d74737d41adcfe549b1439ed15cc4e3a, type: 2}
+  playerDataTemplate: {fileID: 11400000, guid: d74737d41adcfe549b1439ed15cc4e3a, type: 2}
 --- !u!1 &1742471479
 GameObject:
   m_ObjectHideFlags: 0
@@ -3347,7 +3314,6 @@ MonoBehaviour:
   cameraViewSize: 5
   cameraViewOffset: {x: 0, y: 0}
   cameraMoveSpeed: 5
-  cameraConstraint: {fileID: 2108856929}
 --- !u!1 &1929073005
 GameObject:
   m_ObjectHideFlags: 0
@@ -3974,51 +3940,20 @@ Transform:
   m_Children: []
   m_Father: {fileID: 515686140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!61 &2108856929
-BoxCollider2D:
+--- !u!114 &2108856929
+MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2108856927}
   m_Enabled: 1
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 1
-  m_UsedByEffector: 0
-  m_UsedByComposite: 0
-  m_Offset: {x: 67.16115, y: 11.021199}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0, y: 0}
-    oldSize: {x: 0, y: 0}
-    newSize: {x: 0, y: 0}
-    adaptiveTilingThreshold: 0
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  serializedVersion: 2
-  m_Size: {x: 180.74063, y: 33.331436}
-  m_EdgeRadius: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 164a3eed131af594e8ae2d678dc31b21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  yMax: 15.21
+  yMin: -6.68
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
