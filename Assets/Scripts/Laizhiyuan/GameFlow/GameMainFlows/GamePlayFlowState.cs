@@ -6,7 +6,6 @@ public class GamePlayFlowState : AbstractGameFlowStage
 {
    protected override void OnFlowEnter()
     {
-        Debug.Log("进入CG");
     }
 
     protected override void OnFlowUpdate()
