@@ -16,5 +16,4 @@ public class PlayerDataSO : ScriptableObject
         jumpForce = playerData.jumpForce;
         jumpCount = playerData.jumpCount;
     }
-
 }
