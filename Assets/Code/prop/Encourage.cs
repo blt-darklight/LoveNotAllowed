@@ -12,8 +12,10 @@ public class Encourage : MonoBehaviour, ISceneItem
         GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
         {
             player.playerData.invincible = false;
-        }, 1);
+            Debug.Log("无敌失效");
+        }, 2);
         player.playerData.invincible = true;
+        Debug.Log("使用道具后 无敌:"+ player.playerData.invincible);
     }
 }
 
