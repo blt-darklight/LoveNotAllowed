@@ -14,5 +14,6 @@ public class SceneItemTest : MonoBehaviour,ISceneItem
             player.playerData.moveSpeed = x;
         },1);
         player.playerData.moveSpeed += 10;
+
     }
 }
