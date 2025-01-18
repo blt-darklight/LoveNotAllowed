@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class ColdJok : MonoBehaviour, ISceneItem
 {
-    public bool effectSelf => true;
+    public bool effectSelf => false;
 
     public void OnGet(IPlayer player)
     {
@@ -16,7 +16,7 @@ public class ColdJok : MonoBehaviour, ISceneItem
             {
                 player.playerData.moveSpeed = x;
             }, 1);
-            player.playerData.moveSpeed /= 10;
+            player.playerData.moveSpeed /= 2;
             Debug.Log("使用道具后 速度:" + player.playerData.moveSpeed);
         }
         else

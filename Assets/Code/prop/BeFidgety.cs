@@ -4,7 +4,7 @@ using UnityEngine;
 
 public class BeFidgety : MonoBehaviour, ISceneItem
 {
-    public bool effectSelf => true;
+    public bool effectSelf => false;
 
     public void OnGet(IPlayer player)
     {
