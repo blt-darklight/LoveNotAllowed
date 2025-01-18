@@ -10,6 +10,10 @@ public class Happly : MonoBehaviour, ISceneItem
     public void OnGet(IPlayer player)
     {
         Debug.Log("使用道具 开心");
+        GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+        {
+            player.playerData.moveSpeed = x;
+        }, 1);
         player.playerData.moveSpeed *= 5;
     }
 }

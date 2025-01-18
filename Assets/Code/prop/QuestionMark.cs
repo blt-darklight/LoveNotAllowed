@@ -9,6 +9,7 @@ public class QuestionMark : MonoBehaviour, ISceneItem
     public void OnGet(IPlayer player)
     {
         Debug.Log("随机获取道具");
+
         //随机抽取一种道具
     }
 }
