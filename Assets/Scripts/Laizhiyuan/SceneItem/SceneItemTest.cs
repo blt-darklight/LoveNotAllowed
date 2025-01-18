@@ -9,5 +9,6 @@ public class SceneItemTest : MonoBehaviour,ISceneItem
     public void OnGet(IPlayer player)
     {
         Debug.Log("使用道具");
+        
     }
 }
