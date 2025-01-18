@@ -24,7 +24,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
     // Update is called once per frame
     void Update()
     {
-        if(CheckInput(inputMapper.jumpKey) && currentJumpCount > 0)
+        if(CheckInput(inputMapper.jumpKey) && currentJumpCount > 0 && !playerData.isStiff)
         {
             if(currentJumpCount != playerData.jumpCount)
             {
@@ -40,7 +40,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
         }
         //rigidbody2D.AddForce(Vector2.right * playerData.moveSpeed * Time.deltaTime,ForceMode2D.Force);
         //没触碰到墙壁就一直往前移动
-        if(!CheckIsOnWall())
+        if(!CheckIsOnWall() && !playerData.isStiff)
         {
             transform.position += Vector3.right * playerData.moveSpeed * Time.deltaTime;
         }

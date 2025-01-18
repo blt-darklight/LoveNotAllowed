@@ -9,7 +9,14 @@ public class PlayerDataSO : ScriptableObject
     public float moveSpeed;
     public float jumpForce;
     public int jumpCount;
+    /// <summary>
+    /// 无敌
+    /// </summary>
     public bool invincible;
+    /// <summary>
+    /// 僵直
+    /// </summary>
+    public bool isStiff;
 
     public void CopyFrom(PlayerDataSO playerData)
     {
@@ -17,5 +24,6 @@ public class PlayerDataSO : ScriptableObject
         jumpForce = playerData.jumpForce;
         jumpCount = playerData.jumpCount;
         invincible = playerData.invincible;
+        isStiff = playerData.isStiff;
     }
 }

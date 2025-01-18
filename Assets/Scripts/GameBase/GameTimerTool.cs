@@ -31,6 +31,14 @@ public class GameTimerTool : MonoBehaviour
         timer.time = duration;
         timers.Add(timer);
     }
+    public void MakeTimer<T>(Func<T> getter,Action<T> setter,float duration) where T : struct
+    {
+        Timer<T> timer = new Timer<T>();
+        timer.setter = setter;
+        timer.targetValue = getter();
+        timer.time = duration;
+        timers.Add(timer);
+    }
 
     private void Update() {
         for (int i = 0; i < timers.Count; i++)
