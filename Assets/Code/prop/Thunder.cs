@@ -8,8 +8,13 @@ public class Thunder : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("使用道具 打雷");
-        //todo 陷入僵直
-
+        if (!player.playerData.invincible) {
+            Debug.Log("使用道具 打雷");
+            GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+            {
+                player.playerData.moveSpeed = x;
+            }, 1);
+            player.playerData.moveSpeed = 0;
+        }
     }
 }

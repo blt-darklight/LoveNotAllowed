@@ -8,9 +8,12 @@ public class Encourage : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("使用道具 烦躁");
-        //todo 无敌
-
+        Debug.Log("使用道具 鼓励");
+        GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+        {
+            player.playerData.invincible = false;
+        }, 1);
+        player.playerData.invincible = true;
     }
 }
 

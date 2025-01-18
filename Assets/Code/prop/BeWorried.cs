@@ -8,8 +8,14 @@ public class BeWorried : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("使用道具 烦恼");
-        // todo 使对方陷入一定时间的僵直
-
+        if (!player.playerData.invincible)
+        {
+            Debug.Log("使用道具 烦恼");
+            GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+            {
+                player.playerData.moveSpeed = x;
+            }, 1);
+            player.playerData.moveSpeed = 0;
+        }
     }
 }
