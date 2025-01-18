@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,4 +9,12 @@ public class PlayerDataSO : ScriptableObject
     public float moveSpeed;
     public float jumpForce;
     public int jumpCount;
+
+    public void CopyFrom(PlayerDataSO playerData)
+    {
+        moveSpeed = playerData.moveSpeed;
+        jumpForce = playerData.jumpForce;
+        jumpCount = playerData.jumpCount;
+    }
+
 }

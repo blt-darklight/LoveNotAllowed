@@ -598,10 +598,10 @@ MonoBehaviour:
   m_GameObject: {fileID: 573386604}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 05f71a1d693a3fd4c850eb8751fc2316, type: 3}
+  m_Script: {fileID: 11500000, guid: a04813dfba5e26148b7a689b450bcf07, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  time: 1
+  time: 2
   pannel: {fileID: 1508253270}
 --- !u!1 &1481039015
 GameObject:
@@ -753,7 +753,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1508253270}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9ac7d2584c2b05043be23cadcf8e8cd5, type: 3}
+  m_Script: {fileID: 11500000, guid: db1f9bf6860558a489518652a0139ef2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   fadeTime: 1

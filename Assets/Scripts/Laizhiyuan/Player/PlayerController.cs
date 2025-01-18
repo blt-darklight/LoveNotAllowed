@@ -8,6 +8,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
     private int currentJumpCount;
     [SerializeField] private PlayerInputMapperSO inputMapper;
     [SerializeField] private PlayerDataSO playerData;
+    private PlayerDataSO _playerData;
 
     PlayerDataSO IPlayer.playerData => playerData;
 
@@ -16,6 +17,8 @@ public class PlayerController : MonoBehaviour ,IPlayer
     void Start()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
+        _playerData = ScriptableObject.CreateInstance<PlayerDataSO>();
+        _playerData.CopyFrom(playerData);
     }
 
     // Update is called once per frame
