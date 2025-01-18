@@ -102,6 +102,13 @@ public class PlayerController : MonoBehaviour ,IPlayer
                     sceneItem.OnGet(this.GetAnotherPlayer());
             }
         }
+
+
+        Debug.Log("触碰tag"+ other.gameObject.tag);
+        if (other.gameObject.tag == "Prop")
+        {
+            Destroy(other.gameObject);
+        }
     }
     private void OnDrawGizmos() {
         Gizmos.color = Color.yellow;
