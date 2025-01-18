@@ -143,4 +143,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8f90495aef0470140965aa1d3c11b693, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedDownValue: 0
+  speedDownValue: 3
