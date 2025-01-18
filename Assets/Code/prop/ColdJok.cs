@@ -8,14 +8,20 @@ public class ColdJok : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
+        Debug.Log("使用道具 冷笑话");
         if (!player.playerData.invincible)
         {
-            Debug.Log("使用道具 冷笑话");
+           
             GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
             {
                 player.playerData.moveSpeed = x;
             }, 1);
             player.playerData.moveSpeed /= 10;
+            Debug.Log("使用道具后 速度:" + player.playerData.moveSpeed);
+        }
+        else
+        {
+            Debug.Log("无敌未触发");
         }
     }
 }

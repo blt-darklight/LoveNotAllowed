@@ -7,18 +7,18 @@ public class PlayerController : MonoBehaviour ,IPlayer
     private Rigidbody2D rigidbody2D;
     private int currentJumpCount;
     [SerializeField] private PlayerInputMapperSO inputMapper;
-    [SerializeField] private PlayerDataSO playerData;
+    [SerializeField] private PlayerDataSO playerDataTemplate;
     private PlayerDataSO _playerData;
 
-    PlayerDataSO IPlayer.playerData => playerData;
+    public PlayerDataSO playerData => _playerData;
 
     // Start is called before the first frame update
-
+    private float restartTimer = 0;
     void Start()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
         _playerData = ScriptableObject.CreateInstance<PlayerDataSO>();
-        _playerData.CopyFrom(playerData);
+        _playerData.CopyFrom(playerDataTemplate);
     }
 
     // Update is called once per frame
@@ -35,6 +35,11 @@ public class PlayerController : MonoBehaviour ,IPlayer
         }
         else{
             if(CheckIsOnGround() && Mathf.Abs(rigidbody2D.velocity.y) < 0.01f){
+                if(playerData.isRestart)
+                {
+                    playerData.isRestart = false;
+                    playerData.isStiff = false;
+                }
                 currentJumpCount = playerData.jumpCount;
             }
         }
@@ -43,6 +48,27 @@ public class PlayerController : MonoBehaviour ,IPlayer
         if(!CheckIsOnWall() && !playerData.isStiff)
         {
             transform.position += Vector3.right * playerData.moveSpeed * Time.deltaTime;
+        }
+        //低于死亡线位置 重置
+        if(transform.position.y < PlayerDeadLine.YPos)
+        {
+            playerData.isRestart = true;
+            playerData.isStiff = true;
+            transform.position = new Vector3(transform.position.x,8,0);
+            rigidbody2D.velocity = Vector2.zero;
+            rigidbody2D.gravityScale = 0;
+        }
+        if(playerData.isRestart)
+        {
+            restartTimer += Time.deltaTime;
+            if(restartTimer > 1f)
+            {
+                playerData.isRestart = false;
+                playerData.isStiff = false;
+                restartTimer = 0;
+                rigidbody2D.gravityScale = 5;
+                currentJumpCount = playerData.jumpCount;
+            }
         }
     }
     public void SetInputMapper(PlayerInputMapperSO inputMapper)
@@ -82,13 +108,13 @@ public static class PlayerControllerExtension
 {
     public static IPlayer GetAnotherPlayer(this IPlayer player)
     {
-        if((player as PlayerController).gameObject.name == "Player2")
+        if((player as PlayerController).gameObject.name == "Player02")
         {
-            return GameObject.Find("Player1").GetComponent<IPlayer>();
+            return GameObject.Find("Player01").GetComponent<IPlayer>();
         }
         else
         {
-            return GameObject.Find("Player2").GetComponent<IPlayer>();
+            return GameObject.Find("Player02").GetComponent<IPlayer>();
         }
     }
 }

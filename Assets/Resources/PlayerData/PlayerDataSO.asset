@@ -17,3 +17,4 @@ MonoBehaviour:
   jumpCount: 2
   invincible: 0
   isStiff: 0
+  isRestart: 0
