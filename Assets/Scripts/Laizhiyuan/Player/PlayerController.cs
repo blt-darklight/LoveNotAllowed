@@ -8,9 +8,25 @@ public class PlayerController : MonoBehaviour ,IPlayer
     private int currentJumpCount;
     [SerializeField] private PlayerInputMapperSO inputMapper;
     [SerializeField] private PlayerDataSO playerDataTemplate;
+    [SerializeField] private List<GameObject> spriteEffects = new List<GameObject>();
     private PlayerDataSO _playerData;
 
     public PlayerDataSO playerData => _playerData;
+
+    public CameraController cameraController
+    {
+        get{
+            if(name == "Player01")
+            {
+                return GameObject.Find("Player01_Camera").GetComponent<CameraController>();
+            }
+            if(name == "Player02")
+            {
+                return GameObject.Find("Player02_Camera").GetComponent<CameraController>();
+            }
+            return null;
+        }
+    }
 
     // Start is called before the first frame update
     private float restartTimer = 0;
@@ -77,6 +93,18 @@ public class PlayerController : MonoBehaviour ,IPlayer
                 currentJumpCount = playerData.jumpCount;
             }
         }
+        if(playerData.playerState != PlayerState.Normal)
+        {
+            int index = (int)playerData.playerState;
+            spriteEffects[index].SetActive(true);
+        }
+        else
+        {
+            for(int i = 0;i < spriteEffects.Count;i++)
+            {
+                spriteEffects[i].SetActive(false);
+            }
+        }
     }
     public void SetInputMapper(PlayerInputMapperSO inputMapper)
     {
@@ -139,4 +167,13 @@ public static class PlayerControllerExtension
             return GameObject.Find("Player02").GetComponent<IPlayer>();
         }
     }
+}
+
+public enum PlayerState 
+{
+    SpeedUp = 0,
+    //SpeedDown,
+    Stiff,
+    Invincible,
+    Normal
 }

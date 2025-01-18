@@ -13,7 +13,7 @@ public class GameStart : MonoBehaviour
         GameFlowSystem.Instance.StartGameFlow("MainFlow");
         startBtn.onClick.AddListener(() =>
         {
-            SceneManager.LoadScene("GameMain");
+            SceneManager.LoadScene("GameMain_Copy");
         });
     }
 

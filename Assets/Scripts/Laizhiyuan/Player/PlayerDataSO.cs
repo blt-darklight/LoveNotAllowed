@@ -21,7 +21,7 @@ public class PlayerDataSO : ScriptableObject
     /// 是否是重新开始
     /// </summary>
     public bool isRestart;
-
+    public PlayerState playerState;
     public void CopyFrom(PlayerDataSO playerData)
     {
         moveSpeed = playerData.moveSpeed;
@@ -29,5 +29,7 @@ public class PlayerDataSO : ScriptableObject
         jumpCount = playerData.jumpCount;
         invincible = playerData.invincible;
         isStiff = playerData.isStiff;
+        isRestart = playerData.isRestart;
+        playerState = playerData.playerState;
     }
 }

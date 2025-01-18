@@ -9,12 +9,14 @@ public class Happly : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("Ê¹ÓÃµÀ¾ß ¿ªÐÄ");
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
+        player.playerData.playerState = PlayerState.SpeedUp;
         GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
         {
+            player.playerData.playerState = PlayerState.Normal;
             player.playerData.moveSpeed = x;
         }, 1);
         player.playerData.moveSpeed += 10;
-        Debug.Log("Ê¹ÓÃµÀ¾ßºó ÒÆ¶¯:" + player.playerData.moveSpeed);
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½Æ¶ï¿½:" + player.playerData.moveSpeed);
     }
 }

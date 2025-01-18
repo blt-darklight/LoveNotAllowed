@@ -11,6 +11,7 @@ public class SpeedUpSceneArea : SceneAreaBase
     {
         Debug.Log("进入加速区域");
         playerSpeedBeforeEnter = player.playerData.moveSpeed;
+        player.playerData.playerState = PlayerState.SpeedUp;
     }
     protected override void StayArea(IPlayer player)
     {
@@ -25,6 +26,9 @@ public class SpeedUpSceneArea : SceneAreaBase
             x => player.playerData.moveSpeed = x, 
             playerSpeedBeforeEnter, 
             0.5f
-        );
+        ).OnComplete(()=>
+        {
+            player.playerData.playerState = PlayerState.Normal;
+        });
     }
 }

@@ -8,4 +8,6 @@ using UnityEngine;
 public interface IPlayer
 {
     PlayerDataSO playerData { get; }
+
+    CameraController cameraController { get; }
 }

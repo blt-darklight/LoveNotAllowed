@@ -8,14 +8,16 @@ public class Encourage : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("Ê¹ÓÃµÀ¾ß ¹ÄÀø");
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
+        player.playerData.playerState = PlayerState.Invincible;
         GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
         {
             player.playerData.invincible = false;
-            //Debug.Log("ÎÞµÐÊ§Ð§");
+            player.playerData.playerState = PlayerState.Normal;
+            //Debug.Log("ï¿½Þµï¿½Ê§Ð§");
         }, 2);
         player.playerData.invincible = true;
-        //Debug.Log("Ê¹ÓÃµÀ¾ßºó ÎÞµÐ:"+ player.playerData.invincible);
+        //Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½Þµï¿½:"+ player.playerData.invincible);
     }
 }
 
