@@ -11,8 +11,8 @@ public class BeWorried : MonoBehaviour, ISceneItem
         Debug.Log("使用道具 烦恼");
 
          float distance ;
-        distance = 0;
-        //distance = Vector3.Distance((player as PlayerController).transform.position,(player.GetAnotherPlayer() as PlayerController).transform.position);
+        //distance = 0;
+        distance = Vector3.Distance((player as PlayerController).transform.position,(player.GetAnotherPlayer() as PlayerController).transform.position);
 
         Debug.Log("玩家相距:"+ distance);
         if (!player.playerData.invincible && distance < 100)
