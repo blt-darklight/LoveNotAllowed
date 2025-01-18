@@ -24,6 +24,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
     // Update is called once per frame
     void Update()
     {
+        if(inputMapper == null) return;
         if(CheckInput(inputMapper.jumpKey) && currentJumpCount > 0 && !playerData.isStiff)
         {
             if(currentJumpCount != playerData.jumpCount)
@@ -77,11 +78,11 @@ public class PlayerController : MonoBehaviour ,IPlayer
     }
     public bool CheckIsOnGround()
     {
-        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.2f,0.5f),0,Vector2.down,1f,LayerMask.GetMask("Ground"));
+        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.5f,0.5f),0,Vector2.down,0.7f,LayerMask.GetMask("Ground"));
         return hit2D.collider != null;
     }
     public bool CheckIsOnWall(){
-        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.5f,1.8f),0,Vector2.right,0.3f,LayerMask.GetMask("Ground"));
+        RaycastHit2D hit2D = Physics2D.BoxCast(transform.position,new Vector2(0.5f,0.5f),0,Vector2.right,0.8f,LayerMask.GetMask("Ground"));
         return hit2D.collider!= null;
     }
     private bool CheckInput(KeyCode keyCode)=>Input.GetKeyDown(keyCode);
@@ -101,6 +102,14 @@ public class PlayerController : MonoBehaviour ,IPlayer
                     sceneItem.OnGet(this.GetAnotherPlayer());
             }
         }
+    }
+    private void OnDrawGizmos() {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireCube(transform.position,new Vector3(0.5f,0.5f,0));
+        Gizmos.DrawWireCube(transform.position + Vector3.down * 0.7f,new Vector3(0.5f,0.5f,0));
+        Gizmos.color = Color.red;
+        Gizmos.DrawWireCube(transform.position,new Vector3(0.5f,0.5f,0));
+        Gizmos.DrawWireCube(transform.position + Vector3.right * 0.8f,new Vector3(0.5f,0.5f,0));
     }
 }
 

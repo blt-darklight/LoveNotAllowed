@@ -467,7 +467,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2ba6e68741ecbcb4a9e9f29ef8004c34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speedUpValue: 0
+  speedUpValue: 5
 --- !u!61 &742875860
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -1102,7 +1102,6 @@ GameObject:
   - component: {fileID: 1222002132}
   - component: {fileID: 1222002133}
   - component: {fileID: 1222002134}
-  - component: {fileID: 1222002135}
   m_Layer: 14
   m_Name: SceneItemTest
   m_TagString: Untagged
@@ -1187,7 +1186,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1222002130}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 95229d47e4a5e2744a8c50aa062deda0, type: 3}
+  m_Script: {fileID: 11500000, guid: 15053f5d6596e1f47b870bde7e9dfa43, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!70 &1222002134
@@ -1225,18 +1224,6 @@ CapsuleCollider2D:
   m_Offset: {x: 0, y: 0}
   m_Size: {x: 1, y: 1}
   m_Direction: 0
---- !u!114 &1222002135
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1222002130}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 37643804f748669448df342408d06740, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1234209959
 GameObject:
   m_ObjectHideFlags: 0
