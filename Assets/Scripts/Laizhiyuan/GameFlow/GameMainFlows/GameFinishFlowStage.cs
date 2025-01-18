@@ -4,6 +4,8 @@ using UnityEngine;
 
 public class GameFinishFlowStage : AbstractGameFlowStage
 {
+    float time;
+    CameraController pc;
     protected override void OnFlowEnter()
     {
         Debug.Log("进入游戏结束阶段");
@@ -11,6 +13,27 @@ public class GameFinishFlowStage : AbstractGameFlowStage
 
     protected override void OnFlowUpdate()
     {
+        if(time < 1)
+        {
+            time += Time.deltaTime;
+            if(time >= 1)
+            {
+                    pc = GameObject.Find(GameMain.winPlayer == "Player01"?"Player01_Camera":"Player02_Camera").GetComponent<CameraController>();
+                    pc.SetTarget(GameObject.Find("PlayerTarget").transform);
+                    pc.SetCameraViewOffset(new Vector2(0, 3));
+            }
+        }
+        else
+        {
+            if(time < 3)
+            {
+                time += Time.deltaTime;
+                if(time >= 2)
+                {
+                    GameObject.Find("PlayerTarget").GetComponent<Animator>().enabled = true;
+                }
+            }
+        }
     }
 
     protected override void OnFlowExit()

@@ -86,4 +86,9 @@ public class CameraController : MonoBehaviour
             DOTween.To(()=>cam.orthographicSize, x=>cam.orthographicSize = x, cameraViewSize, 0.5f).SetEase(Ease.InOutQuad);            
         }
     }
+
+    public void SetCameraViewOffset(Vector2 offset)
+    {
+        cameraViewOffset = offset;
+    }
 }
