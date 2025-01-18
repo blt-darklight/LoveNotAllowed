@@ -8,13 +8,19 @@ public class Thunder : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
+        Debug.Log("使用道具 打雷");
         if (!player.playerData.invincible) {
-            Debug.Log("使用道具 打雷");
+            
             GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
             {
-                player.playerData.moveSpeed = x;
+                player.playerData.isStiff = false;
             }, 1);
-            player.playerData.moveSpeed = 0;
+            player.playerData.isStiff = true;
+            Debug.Log("使用道具后 僵直:" + player.playerData.isStiff);
+        }
+        else
+        {
+            Debug.Log("无敌未触发");
         }
     }
 }
