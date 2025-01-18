@@ -5,6 +5,7 @@ using UnityEngine.Playables;
 
 public class GameMain : MonoBehaviour
 {
+    public Material material;
     private bool waitForConfrim = false;
     // Start is called before the first frame update
     void Start()
@@ -34,5 +35,9 @@ public class GameMain : MonoBehaviour
     {
         GameObject.Find("StartCGDirector").GetComponent<PlayableDirector>().Pause();
         waitForConfrim = true;
+    }
+
+    private void OnRenderImage(RenderTexture src, RenderTexture dest) {
+        Graphics.Blit(src, dest,material);
     }
 }
