@@ -222,7 +222,7 @@ MonoBehaviour:
   isFollow: 0
   target: {fileID: 623475209}
   cameraViewSize: 5
-  cameraViewOffset: {x: 0, y: 0}
+  cameraViewOffset: {x: 2, y: 0}
   cameraMoveSpeed: 5
 --- !u!95 &3230848
 Animator:
@@ -1254,7 +1254,7 @@ MonoBehaviour:
   isFollow: 0
   target: {fileID: 1862565562}
   cameraViewSize: 5
-  cameraViewOffset: {x: 0, y: 0}
+  cameraViewOffset: {x: 2, y: 0}
   cameraMoveSpeed: 5
 --- !u!95 &486242529
 Animator:
@@ -2925,7 +2925,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1084128467
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4532,7 +4532,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &1733899304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5036,7 +5036,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &2044334067
 Transform:
   m_ObjectHideFlags: 0
@@ -5632,8 +5632,19 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8297393676772077429, guid: a3d7115af6a5b9c48aa4f64f146b62d3,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -9.86
+      objectReference: {fileID: 0}
+    - target: {fileID: 8297393676772077429, guid: a3d7115af6a5b9c48aa4f64f146b62d3,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 6.23
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
-    m_RemovedGameObjects: []
+    m_RemovedGameObjects:
+    - {fileID: 1145389750936452042, guid: a3d7115af6a5b9c48aa4f64f146b62d3, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a3d7115af6a5b9c48aa4f64f146b62d3, type: 3}

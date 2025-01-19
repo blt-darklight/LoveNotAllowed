@@ -2,9 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Playables;
+using UnityEngine.SceneManagement;
 
 public class GamePlayEndCGFlowState : AbstractGameFlowStage
 {
+    private float timer = 0;
     protected override void OnFlowEnter()
     {
         Debug.Log("进入End CG");
@@ -13,6 +15,16 @@ public class GamePlayEndCGFlowState : AbstractGameFlowStage
 
     protected override void OnFlowUpdate()
     {
+        timer += Time.deltaTime;
+        if(timer > 5){
+            if(Input.GetKeyDown(KeyCode.Space))
+            {
+                SceneManager.LoadScene("GameStart");
+                GameMain.winPlayer = "";
+                GameMain.gameEnd = false;
+                GameFlowSystem.Instance.GetGameFlowGroup("MainFlow").EnterNext("Restart");
+            }
+        }
     }
 
     protected override void OnFlowExit()

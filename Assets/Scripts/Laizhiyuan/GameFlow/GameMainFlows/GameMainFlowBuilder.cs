@@ -18,6 +18,7 @@ public class GameMainFlowBuilder : GameFlowRelationshipBuilder
                 .Next<GamePlayFlowState>()
                 .Next<GameFinishFlowStage>()
                 .Next<GamePlayEndCGFlowState>()
+                .Next<GameStartFlowState>("Restart")
                 .EndBuild();
     }
 
