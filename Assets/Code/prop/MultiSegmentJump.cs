@@ -8,6 +8,7 @@ public class MultiSegmentJump : MonoBehaviour
 
     public void OnGet(IPlayer player)
     {
+        AudioManager.instance.Play("Get");
         Debug.Log("ʹ�õ��� �����");
         GameTimerTool.Instance.MakeTimer(() => player.playerData.jumpCount, x =>
         {

@@ -77,6 +77,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
         //低于死亡线位置 重置
         if(transform.position.y < PlayerDeadLine.YPos)
         {
+            AudioManager.instance.Play("Lost");
             animator.SetTrigger("Flicker");
             playerData.isRestart = true;
             playerData.isStiff = true;

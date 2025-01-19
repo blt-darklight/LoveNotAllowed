@@ -8,6 +8,7 @@ public class Encourage : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
+        AudioManager.instance.Play("Get");
         Debug.Log("ʹ�õ��� ����");
         player.playerData.playerState = PlayerState.Invincible;
         GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>

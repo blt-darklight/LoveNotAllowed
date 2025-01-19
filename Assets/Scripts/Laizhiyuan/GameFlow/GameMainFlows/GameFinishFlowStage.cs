@@ -21,6 +21,7 @@ public class GameFinishFlowStage : AbstractGameFlowStage
                     pc = GameObject.Find(GameMain.winPlayer == "Player01"?"Player01_Camera":"Player02_Camera").GetComponent<CameraController>();
                     pc.SetTarget(GameObject.Find("PlayerTarget").transform);
                     pc.SetCameraViewOffset(new Vector2(0, 3));
+                    AudioManager.instance.Stop("MainTheme");
             }
         }
         else
@@ -31,6 +32,7 @@ public class GameFinishFlowStage : AbstractGameFlowStage
                 if(time >= 2)
                 {
                     GameObject.Find("PlayerTarget").GetComponent<Animator>().enabled = true;
+                    AudioManager.instance.Play("Win");
                 }
             }
         }

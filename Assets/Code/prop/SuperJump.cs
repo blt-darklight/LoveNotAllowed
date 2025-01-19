@@ -8,12 +8,13 @@ public class SuperJump : MonoBehaviour
 
     public void OnGet(IPlayer player)
     {
-         Debug.Log("Ê¹ÓÃµÀ¾ß ³¬¼¶Ìø");
+        AudioManager.instance.Play("Get");
+         Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½");
          GameTimerTool.Instance.MakeTimer(() => player.playerData.jumpForce, x =>
          {
              player.playerData.jumpForce = x;
          }, 1);
          player.playerData.jumpForce += 10;
-         //Debug.Log("Ê¹ÓÃµÀ¾ßºó ÌøÔ¾¾àÀë:" + player.playerData.jumpForce);
+         //Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½ï¿½Ô¾ï¿½ï¿½ï¿½ï¿½:" + player.playerData.jumpForce);
     }
 }

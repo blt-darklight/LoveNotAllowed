@@ -6,9 +6,13 @@ using UnityEngine.Playables;
 
 public class GameMain : MonoBehaviour
 {
+    public GameObject background;
     public static bool gameEnd = false;
     public static string winPlayer = "";
     private bool waitForConfrim = false;
+    private bool Player01Confirm = false;
+    private bool Player02Confirm = false;
+    private float waitTimer = 0;
     // Start is called before the first frame update
     void Start()
     {
@@ -20,10 +24,26 @@ public class GameMain : MonoBehaviour
     {
         if (waitForConfrim)
         {
-            if(Input.GetKeyDown(KeyCode.W) || Input.GetKeyDown(KeyCode.UpArrow))
+            if(Input.GetKeyDown(KeyCode.W))
             {
-                waitForConfrim = false;
-                GameObject.Find("StartCGDirector").GetComponent<PlayableDirector>().Play();
+                Player01Confirm = true;
+                GameObject.Find("EnterTips01_Pressed").GetComponent<AnimationSequencerController>().Play();
+                GameObject.Find("EnterTips01").SetActive(false);
+            }
+            if(Input.GetKeyDown(KeyCode.UpArrow))
+            {
+                Player02Confirm = true;
+                GameObject.Find("EnterTips02_Pressed").GetComponent<AnimationSequencerController>().Play();
+                GameObject.Find("EnterTips02").SetActive(false);
+            }
+            if(Player01Confirm && Player02Confirm)
+            {
+                waitTimer += Time.deltaTime;
+                if(waitTimer > 1f)
+                {
+                    GameObject.Find("StartCGDirector").GetComponent<PlayableDirector>().Play();
+                    waitForConfrim = false;
+                }
             }
         }
     }
@@ -43,5 +63,9 @@ public class GameMain : MonoBehaviour
     {
         GameObject winner = GameObject.Find(GameMain.winPlayer == "Player01"?"Op2Red":"Op2Yellow");
         winner.GetComponent<AnimationSequencerController>().Play();
+    }
+    public void BackgroundFade()
+    {
+        background.GetComponent<AnimationSequencerController>().Play();
     }
 }

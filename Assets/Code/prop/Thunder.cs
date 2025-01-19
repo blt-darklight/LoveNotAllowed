@@ -9,6 +9,7 @@ public class Thunder : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
+        AudioManager.instance.Play("Get");
         Debug.Log("ʹ�õ��� ����");
         if (!player.playerData.invincible) {
             UIEffect ue = Instantiate(uIEffect.gameObject).GetComponent<UIEffect>();
