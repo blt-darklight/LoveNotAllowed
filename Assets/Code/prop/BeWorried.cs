@@ -12,7 +12,7 @@ public class BeWorried : MonoBehaviour, ISceneItem
          //float distance ;
         //distance = 0;
         //distance = Vector3.Distance((player as PlayerController).transform.position,(player.GetAnotherPlayer() as PlayerController).transform.position);
-
+        AudioManager.instance.Play("Get");
         //Debug.Log("������:"+ distance);
         if (!player.playerData.invincible)
         {

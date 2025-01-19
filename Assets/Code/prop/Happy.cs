@@ -9,6 +9,7 @@ public class Happly : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
+        AudioManager.instance.Play("Get");
         Debug.Log("ʹ�õ��� ����");
         player.playerData.playerState = PlayerState.SpeedUp;
         GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>

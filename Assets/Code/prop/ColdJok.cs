@@ -8,7 +8,8 @@ public class ColdJok : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("Ê¹ÓÃµÀ¾ß ÀäÐ¦»°");
+        AudioManager.instance.Play("Get");
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½Ð¦ï¿½ï¿½");
         if (!player.playerData.invincible)
         {
            
@@ -17,11 +18,11 @@ public class ColdJok : MonoBehaviour, ISceneItem
                 player.playerData.moveSpeed = x;
             }, 1);
             player.playerData.moveSpeed /= 2;
-            Debug.Log("Ê¹ÓÃµÀ¾ßºó ËÙ¶È:" + player.playerData.moveSpeed);
+            Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½Ù¶ï¿½:" + player.playerData.moveSpeed);
         }
         else
         {
-            Debug.Log("ÎÞµÐÎ´´¥·¢");
+            Debug.Log("ï¿½Þµï¿½Î´ï¿½ï¿½ï¿½ï¿½");
         }
     }
 }
