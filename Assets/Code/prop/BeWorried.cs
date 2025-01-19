@@ -34,6 +34,5 @@ public class BeWorried : MonoBehaviour, ISceneItem
         {
             //Debug.Log("�޵л�������δ����");
         }
-
     }
 }
