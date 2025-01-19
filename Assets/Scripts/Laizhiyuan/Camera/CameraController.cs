@@ -17,6 +17,7 @@ public class CameraController : MonoBehaviour
     private Camera cam;
     //当相机处于跟随位置时，才开始跟随
     private bool readyToFollow = false;
+    private float lerpFactor;
     void Start()
     {
         cam = GetComponent<Camera>();
@@ -29,6 +30,7 @@ public class CameraController : MonoBehaviour
     {
         if(isFollow && target != null)
         {
+            //Debug.Log(readyToFollow);
             if(readyToFollow)
             {
                 float cameraYMin = CameraConstraint.YMin;
@@ -43,7 +45,7 @@ public class CameraController : MonoBehaviour
             {
                 float dis = Vector2.Distance(new Vector2(transform.position.x,transform.position.y),
                 new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y));
-                if(dis < 0.01f)
+                if(dis < 0.1f)
                 {
                     readyToFollow = true;
                 }
@@ -53,6 +55,7 @@ public class CameraController : MonoBehaviour
                     Vector3.Lerp(transform.position,
                     new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y, transform.position.z),
                     Time.deltaTime * cameraMoveSpeed);
+                    //lerpFactor += Time.deltaTime/0.2f; //* cameraMoveSpeed;
                 }
             }
         }
@@ -71,7 +74,7 @@ public class CameraController : MonoBehaviour
 
     public void SetTarget(Transform target)
     {
-        if(this.target != target)
+        if(target!=null && this.target != target)
         {
             this.target = target;
         }

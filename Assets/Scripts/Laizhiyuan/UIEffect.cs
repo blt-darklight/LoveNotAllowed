@@ -28,7 +28,7 @@ public class UIEffect : MonoBehaviour
             ()=>transform.position,
             x=>transform.position = x,
             pos
-            ,0.2f).OnComplete(()=>
+            ,0.15f).OnComplete(()=>
             {
                 Destroy(gameObject);
             });

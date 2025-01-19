@@ -12,8 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 95e430681cf607d429d2330721c90228, type: 3}
   m_Name: PlayerDataSO
   m_EditorClassIdentifier: 
-  moveSpeed: 5
-  jumpForce: 15
+  moveSpeed: 6
+  jumpForce: 18
   jumpCount: 2
   invincible: 0
   isStiff: 1

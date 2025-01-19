@@ -9,6 +9,7 @@ public class GamePlayStartCGFlowState : AbstractGameFlowStage
     {
         Debug.Log("进入Start CG");
         GameObject.Find("StartCGDirector").GetComponent<PlayableDirector>().Play();
+        AudioManager.instance.Play("OP");
     }
 
     protected override void OnFlowUpdate()
@@ -17,6 +18,7 @@ public class GamePlayStartCGFlowState : AbstractGameFlowStage
 
     protected override void OnFlowExit()
     {
+        AudioManager.instance.Stop("OP");
         //GameObject.Find("StartCG").SetActive(false);
     }
 }

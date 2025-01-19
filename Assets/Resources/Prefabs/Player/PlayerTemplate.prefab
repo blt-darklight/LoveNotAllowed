@@ -552,6 +552,7 @@ GameObject:
   - component: {fileID: 6614086970669728398}
   - component: {fileID: 4913792084006287280}
   - component: {fileID: 2821440644589090889}
+  - component: {fileID: 5817091386894277677}
   m_Layer: 13
   m_Name: PlayerTemplate
   m_TagString: Untagged
@@ -667,6 +668,27 @@ BoxCollider2D:
   serializedVersion: 2
   m_Size: {x: 1.8426905, y: 1.3400333}
   m_EdgeRadius: 0
+--- !u!95 &5817091386894277677
+Animator:
+  serializedVersion: 5
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5190455319759155528}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 904448087ddb0774eb64192b7d961dac, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &8718635497491790223
 GameObject:
   m_ObjectHideFlags: 0

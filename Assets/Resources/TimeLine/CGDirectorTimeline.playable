@@ -54,7 +54,7 @@ MonoBehaviour:
     m_Start: 2.7333333333333334
     m_ClipIn: 0
     m_Asset: {fileID: -4164365001696221996}
-    m_Duration: 2.622865534139177
+    m_Duration: 3.0166666666666666
     m_TimeScale: 1
     m_ParentTrack: {fileID: -8291184053401024844}
     m_EaseInDuration: 0
@@ -903,7 +903,7 @@ MonoBehaviour:
     m_Start: 3.25
     m_ClipIn: 0
     m_Asset: {fileID: -7852016912984586747}
-    m_Duration: 2.1061988674725103
+    m_Duration: 2.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: -4510106249911337255}
     m_EaseInDuration: 0
@@ -1316,7 +1316,7 @@ MonoBehaviour:
     m_Start: 3.25
     m_ClipIn: 0
     m_Asset: {fileID: -7744466169527503562}
-    m_Duration: 2.1061988674725103
+    m_Duration: 2.5
     m_TimeScale: 1
     m_ParentTrack: {fileID: -1390737824971831376}
     m_EaseInDuration: 0
@@ -1554,7 +1554,7 @@ MonoBehaviour:
     m_Start: 4.333333333333333
     m_ClipIn: 0
     m_Asset: {fileID: 4051211705140097818}
-    m_Duration: 1.0228655341391777
+    m_Duration: 1.416666666666667
     m_TimeScale: 1
     m_ParentTrack: {fileID: -542648189109746323}
     m_EaseInDuration: 0

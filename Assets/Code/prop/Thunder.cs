@@ -20,7 +20,7 @@ public class Thunder : MonoBehaviour, ISceneItem
                 player.playerData.isStiff = false;
                 player.playerData.playerState = PlayerState.Normal;
                 //Destroy(ue.gameObject);
-            }, 1);
+            }, 0.5f);
             player.playerData.isStiff = true;
             //Debug.Log("ʹ�õ��ߺ� ��ֱ:" + player.playerData.isStiff);
         }

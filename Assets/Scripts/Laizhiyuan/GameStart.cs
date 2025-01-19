@@ -14,6 +14,7 @@ public class GameStart : MonoBehaviour
         startBtn.onClick.AddListener(() =>
         {
             SceneManager.LoadScene("GameMain_Copy");
+            AudioManager.instance.Play("Click");
         });
     }
 

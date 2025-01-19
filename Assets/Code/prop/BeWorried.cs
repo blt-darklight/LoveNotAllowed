@@ -26,8 +26,8 @@ public class BeWorried : MonoBehaviour, ISceneItem
                 player.playerData.moveSpeed = x;
                 player.playerData.playerState = PlayerState.Normal;
                 //Destroy(ue.gameObject);
-            }, 1);
-            player.playerData.moveSpeed /= 2;
+            }, 0.5f);
+            player.playerData.moveSpeed /= 5;
             //Debug.Log("ʹ�õ��ߺ� ��ֱ:" + player.playerData.isStiff);
         }
         else

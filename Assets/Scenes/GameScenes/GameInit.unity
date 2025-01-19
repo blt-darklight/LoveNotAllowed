@@ -242,6 +242,79 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &573503025
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 573503026}
+  - component: {fileID: 573503027}
+  m_Layer: 0
+  m_Name: AudioManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &573503026
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573503025}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &573503027
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 573503025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa33ad7032f404444a85e1cc8edccb25, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  AudioTypes:
+  - source: {fileID: 0}
+    clip: {fileID: 8300000, guid: 8d99052fad853b547a2c46f0908f9055, type: 3}
+    group: {fileID: 0}
+    name: MainTheme
+    volume: 1
+    pitch: 1
+    loop: 1
+  - source: {fileID: 0}
+    clip: {fileID: 8300000, guid: 392c491959a1af548aa9bdee21e6ad0d, type: 3}
+    group: {fileID: 0}
+    name: OP
+    volume: 1
+    pitch: 1
+    loop: 1
+  - source: {fileID: 0}
+    clip: {fileID: 8300000, guid: 498e0281f20ec504d854f74cf206ac21, type: 3}
+    group: {fileID: 0}
+    name: Title
+    volume: 1
+    pitch: 1
+    loop: 1
+  - source: {fileID: 0}
+    clip: {fileID: 8300000, guid: 1f00d465651732f43850ba3d4c44df9a, type: 3}
+    group: {fileID: 0}
+    name: Click
+    volume: 1
+    pitch: 1
+    loop: 0
 --- !u!1 &725895363
 GameObject:
   m_ObjectHideFlags: 0
@@ -639,3 +712,4 @@ SceneRoots:
   - {fileID: 1649921089}
   - {fileID: 2081822860}
   - {fileID: 499700278}
+  - {fileID: 573503026}
