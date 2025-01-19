@@ -13,6 +13,7 @@ public class sliderder : MonoBehaviour
     public Slider slider2; // 角色2的进度条 Slider 组件
     public Transform[] trackMarkers; // 轨道上的标记点
     public RectTransform progressBarBackground; // 进度条背景的 RectTransform 组件
+    [SerializeField]public float offset;
 
     void Start()
     {
@@ -51,13 +52,13 @@ public class sliderder : MonoBehaviour
         // 计算角色1在轨道上的位置
         float characterPositionX1 = character1.position.x;
         float iconPositionX1 = CalculateIconPosition(characterPositionX1, trackMarkers, progressBarWidth);
-        characterIcon1.rectTransform.anchoredPosition = new Vector2(iconPositionX1, 0);
+        characterIcon1.rectTransform.anchoredPosition = new Vector2(iconPositionX1-offset, 0);
         slider1.value = iconPositionX1 / progressBarWidth;
 
         // 计算角色2在轨道上的位置
         float characterPositionX2 = character2.position.x;
         float iconPositionX2 = CalculateIconPosition(characterPositionX2, trackMarkers, progressBarWidth);
-        characterIcon2.rectTransform.anchoredPosition = new Vector2(iconPositionX2, 0);
+        characterIcon2.rectTransform.anchoredPosition = new Vector2(iconPositionX2-offset, 0);
         slider2.value = iconPositionX2 / progressBarWidth;
     }
 
