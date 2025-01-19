@@ -5,22 +5,28 @@ using UnityEngine;
 public class Thunder : MonoBehaviour, ISceneItem
 {
     public bool effectSelf => false;
+    public UIEffect uIEffect;
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("Ê¹ÓÃµÀ¾ß ´òÀ×");
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");
         if (!player.playerData.invincible) {
-            
+            UIEffect ue = Instantiate(uIEffect.gameObject).GetComponent<UIEffect>();
+            ue.transform.SetParent(GameObject.Find("EffectContainer").transform);
+            ue.Effect(player.GetAnotherPlayer(),player);
+            player.playerData.playerState = PlayerState.Stiff;
             GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
             {
                 player.playerData.isStiff = false;
-            }, 1);
+                player.playerData.playerState = PlayerState.Normal;
+                //Destroy(ue.gameObject);
+            }, 0.5f);
             player.playerData.isStiff = true;
-            //Debug.Log("Ê¹ÓÃµÀ¾ßºó ½©Ö±:" + player.playerData.isStiff);
+            //Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½ï¿½Ö±:" + player.playerData.isStiff);
         }
         else
         {
-            //Debug.Log("ÎÞµÐÎ´´¥·¢");
+            //Debug.Log("ï¿½Þµï¿½Î´ï¿½ï¿½ï¿½ï¿½");
         }
     }
 }

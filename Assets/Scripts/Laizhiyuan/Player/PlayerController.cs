@@ -5,18 +5,36 @@ using UnityEngine;
 public class PlayerController : MonoBehaviour ,IPlayer
 {
     private Rigidbody2D rigidbody2D;
+    private Animator animator;
     private int currentJumpCount;
     [SerializeField] private PlayerInputMapperSO inputMapper;
     [SerializeField] private PlayerDataSO playerDataTemplate;
+    [SerializeField] private List<GameObject> spriteEffects = new List<GameObject>();
     private PlayerDataSO _playerData;
 
     public PlayerDataSO playerData => _playerData;
+
+    public CameraController cameraController
+    {
+        get{
+            if(name == "Player01")
+            {
+                return GameObject.Find("Player01_Camera").GetComponent<CameraController>();
+            }
+            if(name == "Player02")
+            {
+                return GameObject.Find("Player02_Camera").GetComponent<CameraController>();
+            }
+            return null;
+        }
+    }
 
     // Start is called before the first frame update
     private float restartTimer = 0;
     void Start()
     {
         rigidbody2D = GetComponent<Rigidbody2D>();
+        animator = GetComponent<Animator>();
         _playerData = ScriptableObject.CreateInstance<PlayerDataSO>();
         _playerData.CopyFrom(playerDataTemplate);
     }
@@ -24,6 +42,12 @@ public class PlayerController : MonoBehaviour ,IPlayer
     // Update is called once per frame
     void Update()
     {
+        if(GameMain.gameEnd)
+        {
+            rigidbody2D.velocity = Vector2.zero;
+            rigidbody2D.gravityScale = 0;
+            return;
+        }
         if(inputMapper == null) return;
         if(CheckInput(inputMapper.jumpKey) && currentJumpCount > 0 && !playerData.isStiff)
         {
@@ -53,22 +77,35 @@ public class PlayerController : MonoBehaviour ,IPlayer
         //低于死亡线位置 重置
         if(transform.position.y < PlayerDeadLine.YPos)
         {
+            animator.SetTrigger("Flicker");
             playerData.isRestart = true;
             playerData.isStiff = true;
-            transform.position = new Vector3(transform.position.x,8,0);
+            transform.position = new Vector3(transform.position.x,CameraConstraint.YMax,0);
             rigidbody2D.velocity = Vector2.zero;
             rigidbody2D.gravityScale = 0;
         }
         if(playerData.isRestart)
         {
             restartTimer += Time.deltaTime;
-            if(restartTimer > 1f)
+            if(restartTimer > 0.5f)
             {
                 playerData.isRestart = false;
                 playerData.isStiff = false;
-                restartTimer = 0;
+                restartTimer = 0f;
                 rigidbody2D.gravityScale = 5;
                 currentJumpCount = playerData.jumpCount;
+            }
+        }
+        if(playerData.playerState != PlayerState.Normal)
+        {
+            int index = (int)playerData.playerState;
+            spriteEffects[index].SetActive(true);
+        }
+        else
+        {
+            for(int i = 0;i < spriteEffects.Count;i++)
+            {
+                spriteEffects[i].SetActive(false);
             }
         }
     }
@@ -133,4 +170,13 @@ public static class PlayerControllerExtension
             return GameObject.Find("Player02").GetComponent<IPlayer>();
         }
     }
+}
+
+public enum PlayerState 
+{
+    SpeedUp = 0,
+    //SpeedDown,
+    Stiff,
+    Invincible,
+    Normal
 }

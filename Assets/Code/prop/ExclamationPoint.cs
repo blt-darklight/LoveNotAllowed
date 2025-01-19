@@ -9,18 +9,20 @@ public class ExclamationPoint : MonoBehaviour, ISceneItem
 
     public void OnGet(IPlayer player)
     {
-        Debug.Log("Ê¹ÓÃµÀ¾ß ¸ÐÌ¾");
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½Ì¾");
+        player.playerData.playerState = PlayerState.SpeedUp;
         GameTimerTool.Instance.MakeTimer(
            () => player.playerData.moveSpeed,
            x =>
            {
-               player.playerData.moveSpeed = x;
+                player.playerData.moveSpeed = x;
+                player.playerData.playerState = PlayerState.Normal;
            },
            1
        );
         player.playerData.moveSpeed += 10;
-        Debug.Log("Ê¹ÓÃµÀ¾ßºó ËÙ¶È:" + player.playerData.moveSpeed);
-        //todo ÎÞÊÓÕÏ°­
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½Ù¶ï¿½:" + player.playerData.moveSpeed);
+        //todo ï¿½ï¿½ï¿½ï¿½ï¿½Ï°ï¿½
 
     }
 }

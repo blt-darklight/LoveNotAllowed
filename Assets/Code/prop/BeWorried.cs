@@ -4,35 +4,35 @@ using UnityEngine;
 
 public class BeWorried : MonoBehaviour, ISceneItem
 {
-    public bool effectSelf => true;
-
+    public bool effectSelf => false;
+    public UIEffect uIEffect;
     public void OnGet(IPlayer player)
     {
-        Debug.Log("Ê¹ÓÃµÀ¾ß ·³ÄÕ");
-
-         float distance ;
-        distance = 0;
+        Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ï¿½ ï¿½ï¿½ï¿½ï¿½");        
+         //float distance ;
+        //distance = 0;
         //distance = Vector3.Distance((player as PlayerController).transform.position,(player.GetAnotherPlayer() as PlayerController).transform.position);
 
-        Debug.Log("Íæ¼ÒÏà¾à:"+ distance);
-        if (!player.playerData.invincible && distance < 100)
+        //Debug.Log("ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½:"+ distance);
+        if (!player.playerData.invincible)
         {
+            UIEffect ue = Instantiate(uIEffect.gameObject).GetComponent<UIEffect>();
+            ue.transform.SetParent(GameObject.Find("EffectContainer").transform);
+            ue.Effect(player.GetAnotherPlayer(),player);
+            player.playerData.playerState = PlayerState.Normal;
+
             GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
             {
-                player.playerData.isStiff = false;
-            }, 1);
-            player.playerData.isStiff = true;
-            Debug.Log("Ê¹ÓÃµÀ¾ßºó ½©Ö±:" + player.playerData.isStiff);
+                player.playerData.moveSpeed = x;
+                player.playerData.playerState = PlayerState.Normal;
+                //Destroy(ue.gameObject);
+            }, 0.5f);
+            player.playerData.moveSpeed /= 5;
+            //Debug.Log("Ê¹ï¿½Ãµï¿½ï¿½ßºï¿½ ï¿½ï¿½Ö±:" + player.playerData.isStiff);
         }
         else
         {
-            Debug.Log("ÎÞµÐ»ò¾àÀë¹ý´óÎ´´¥·¢");
+            //Debug.Log("ï¿½ÞµÐ»ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½Î´ï¿½ï¿½ï¿½ï¿½");
         }
-
-
     }
-
- 
-    
-
 }
