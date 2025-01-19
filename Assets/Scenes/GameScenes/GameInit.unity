@@ -288,7 +288,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   AudioTypes:
   - source: {fileID: 0}
-    clip: {fileID: 8300000, guid: 8d99052fad853b547a2c46f0908f9055, type: 3}
+    clip: {fileID: 8300000, guid: 1854c56d875a79d439012a85b5b8c097, type: 3}
     group: {fileID: 0}
     name: MainTheme
     volume: 1

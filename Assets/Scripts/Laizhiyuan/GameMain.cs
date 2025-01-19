@@ -24,13 +24,13 @@ public class GameMain : MonoBehaviour
     {
         if (waitForConfrim)
         {
-            if(Input.GetKeyDown(KeyCode.W))
+            if(Input.GetKeyDown(KeyCode.W) && Player01Confirm == false)
             {
                 Player01Confirm = true;
                 GameObject.Find("EnterTips01_Pressed").GetComponent<AnimationSequencerController>().Play();
                 GameObject.Find("EnterTips01").SetActive(false);
             }
-            if(Input.GetKeyDown(KeyCode.UpArrow))
+            if(Input.GetKeyDown(KeyCode.UpArrow) && Player02Confirm == false)
             {
                 Player02Confirm = true;
                 GameObject.Find("EnterTips02_Pressed").GetComponent<AnimationSequencerController>().Play();
