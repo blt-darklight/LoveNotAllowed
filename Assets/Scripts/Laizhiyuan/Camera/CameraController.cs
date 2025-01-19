@@ -40,6 +40,10 @@ public class CameraController : MonoBehaviour
                     transform.position = 
                     new Vector3(target.position.x + cameraViewOffset.x, target.position.y + cameraViewOffset.y, transform.position.z);
                 }
+                else
+                {
+                    readyToFollow = false;
+                }
             }
             else
             {
@@ -77,6 +81,7 @@ public class CameraController : MonoBehaviour
         if(target!=null && this.target != target)
         {
             this.target = target;
+            readyToFollow = false;
         }
     }
 

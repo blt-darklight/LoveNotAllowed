@@ -13,7 +13,7 @@ public class ExclamationPoint : MonoBehaviour, ISceneItem
         Debug.Log("ʹ�õ��� ��̾");
         player.playerData.playerState = PlayerState.SpeedUp;
         GameTimerTool.Instance.MakeTimer(
-           () => player.playerData.moveSpeed,
+           () => player.dataTemplate.moveSpeed,
            x =>
            {
                 player.playerData.moveSpeed = x;

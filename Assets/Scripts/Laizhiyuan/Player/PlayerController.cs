@@ -12,7 +12,11 @@ public class PlayerController : MonoBehaviour ,IPlayer
     [SerializeField] private List<GameObject> spriteEffects = new List<GameObject>();
     private PlayerDataSO _playerData;
 
+    private float AdditionalSpeed = 0;
+    private float AdditionalSpeedFactor = 0.2f;
+
     public PlayerDataSO playerData => _playerData;
+    public PlayerDataSO dataTemplate => playerDataTemplate;
 
     public CameraController cameraController
     {
@@ -57,6 +61,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
             }
             currentJumpCount--;
             rigidbody2D.AddForce(Vector2.up * playerData.jumpForce,ForceMode2D.Impulse);
+            AudioManager.instance.Play("Jump");
         }
         else{
             if(CheckIsOnGround() && Mathf.Abs(rigidbody2D.velocity.y) < 0.01f){
@@ -72,7 +77,7 @@ public class PlayerController : MonoBehaviour ,IPlayer
         //没触碰到墙壁就一直往前移动
         if(!CheckIsOnWall() && !playerData.isStiff)
         {
-            transform.position += Vector3.right * playerData.moveSpeed * Time.deltaTime;
+            transform.position += Vector3.right * (playerData.moveSpeed + AdditionalSpeed) * Time.deltaTime;
         }
         //低于死亡线位置 重置
         if(transform.position.y < PlayerDeadLine.YPos)
@@ -108,6 +113,13 @@ public class PlayerController : MonoBehaviour ,IPlayer
             {
                 spriteEffects[i].SetActive(false);
             }
+        }
+        Vector3 self = transform.position;
+        Vector3 other = (this.GetAnotherPlayer() as PlayerController).transform.position;
+        if(self.x < other.x)
+        {
+            AdditionalSpeed = Vector3.Distance(self,other) * AdditionalSpeedFactor;
+            Mathf.Clamp(AdditionalSpeed,0,5);
         }
     }
     public void SetInputMapper(PlayerInputMapperSO inputMapper)

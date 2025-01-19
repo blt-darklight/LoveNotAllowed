@@ -26,13 +26,22 @@ public class GameFinishFlowStage : AbstractGameFlowStage
         }
         else
         {
-            if(time < 3)
+            if(time < 2)
             {
                 time += Time.deltaTime;
                 if(time >= 2)
                 {
                     GameObject.Find("PlayerTarget").GetComponent<Animator>().enabled = true;
                     AudioManager.instance.Play("Win");
+                }
+            }
+            else
+            {
+                if(Input.GetKeyDown(KeyCode.R))
+                {
+                    GameMain.gameEnd = false;
+                    GameMain.winPlayer = "";
+                    GameFlowSystem.Instance.GetGameFlowGroup("MainFlow").EnterNext();
                 }
             }
         }

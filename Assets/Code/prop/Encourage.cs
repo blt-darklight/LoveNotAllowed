@@ -11,7 +11,7 @@ public class Encourage : MonoBehaviour, ISceneItem
         AudioManager.instance.Play("Get");
         Debug.Log("ʹ�õ��� ����");
         player.playerData.playerState = PlayerState.Invincible;
-        GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+        GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.moveSpeed, x =>
         {
             player.playerData.invincible = false;
             player.playerData.playerState = PlayerState.Normal;

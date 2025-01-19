@@ -41,31 +41,31 @@ public class SceneMovingGround : MonoBehaviour
             }
         }
     }
-    private void OnDrawGizmos() {
-        Vector3 pos = Vector3.zero;
-        if(!EditorApplication.isPlaying)
-        {
-            pos = transform.position;
-        }
-        else
-        {
-            pos = initPosition;
-        }
-        Gizmos.color = Color.red;
-        if(orientation == Orientation.Horizontal){
-            Vector3 left = transform.position + Vector3.left * leftOrUpBound;
-            Gizmos.DrawLine(left + Vector3.down * 10,left + Vector3.up * 10);
-            Vector3 right = transform.position + Vector3.right * rightOrButtonBound;
-            Gizmos.DrawLine(right + Vector3.down * 10,right + Vector3.up * 10);
-        }
-        else
-        {
-            Vector3 up = transform.position + Vector3.up * leftOrUpBound;
-            Gizmos.DrawLine(up + Vector3.left * 10,up + Vector3.right * 10);
-            Vector3 down = transform.position + Vector3.down * rightOrButtonBound;
-            Gizmos.DrawLine(down + Vector3.left * 10,down + Vector3.right * 10);
-        }
-    }
+    // private void OnDrawGizmos() {
+    //     Vector3 pos = Vector3.zero;
+    //     if(!EditorApplication.isPlaying)
+    //     {
+    //         pos = transform.position;
+    //     }
+    //     else
+    //     {
+    //         pos = initPosition;
+    //     }
+    //     Gizmos.color = Color.red;
+    //     if(orientation == Orientation.Horizontal){
+    //         Vector3 left = transform.position + Vector3.left * leftOrUpBound;
+    //         Gizmos.DrawLine(left + Vector3.down * 10,left + Vector3.up * 10);
+    //         Vector3 right = transform.position + Vector3.right * rightOrButtonBound;
+    //         Gizmos.DrawLine(right + Vector3.down * 10,right + Vector3.up * 10);
+    //     }
+    //     else
+    //     {
+    //         Vector3 up = transform.position + Vector3.up * leftOrUpBound;
+    //         Gizmos.DrawLine(up + Vector3.left * 10,up + Vector3.right * 10);
+    //         Vector3 down = transform.position + Vector3.down * rightOrButtonBound;
+    //         Gizmos.DrawLine(down + Vector3.left * 10,down + Vector3.right * 10);
+    //     }
+    // }
 }
 public enum Orientation
 {

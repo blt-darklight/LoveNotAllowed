@@ -16,7 +16,7 @@ public class Thunder : MonoBehaviour, ISceneItem
             ue.transform.SetParent(GameObject.Find("EffectContainer").transform);
             ue.Effect(player.GetAnotherPlayer(),player);
             player.playerData.playerState = PlayerState.Stiff;
-            GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+            GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.moveSpeed, x =>
             {
                 player.playerData.isStiff = false;
                 player.playerData.playerState = PlayerState.Normal;

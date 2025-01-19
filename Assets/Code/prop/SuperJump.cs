@@ -10,7 +10,7 @@ public class SuperJump : MonoBehaviour
     {
         AudioManager.instance.Play("Get");
          Debug.Log("ʹ�õ��� ������");
-         GameTimerTool.Instance.MakeTimer(() => player.playerData.jumpForce, x =>
+         GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.jumpForce, x =>
          {
              player.playerData.jumpForce = x;
          }, 1);

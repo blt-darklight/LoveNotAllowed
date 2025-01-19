@@ -10,7 +10,7 @@ public class MultiSegmentJump : MonoBehaviour
     {
         AudioManager.instance.Play("Get");
         Debug.Log("ʹ�õ��� �����");
-        GameTimerTool.Instance.MakeTimer(() => player.playerData.jumpCount, x =>
+        GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.jumpCount, x =>
         {
             player.playerData.jumpCount = x;
         }, 3);

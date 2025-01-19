@@ -16,6 +16,6 @@ MonoBehaviour:
   jumpForce: 18
   jumpCount: 2
   invincible: 0
-  isStiff: 0
+  isStiff: 1
   isRestart: 0
   playerState: 3

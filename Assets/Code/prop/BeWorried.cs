@@ -21,7 +21,7 @@ public class BeWorried : MonoBehaviour, ISceneItem
             ue.Effect(player.GetAnotherPlayer(),player);
             player.playerData.playerState = PlayerState.Normal;
 
-            GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+            GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.moveSpeed, x =>
             {
                 player.playerData.moveSpeed = x;
                 player.playerData.playerState = PlayerState.Normal;

@@ -319,14 +319,14 @@ MonoBehaviour:
     clip: {fileID: 8300000, guid: f066396e598b1c24ea413a43d72bae17, type: 3}
     group: {fileID: 0}
     name: Lost
-    volume: 1
+    volume: 2
     pitch: 1
     loop: 0
   - source: {fileID: 0}
     clip: {fileID: 8300000, guid: a5e40584712f7e445a1689b00cc4d54b, type: 3}
     group: {fileID: 0}
     name: Get
-    volume: 1
+    volume: 2
     pitch: 1
     loop: 0
   - source: {fileID: 0}
@@ -334,6 +334,13 @@ MonoBehaviour:
     group: {fileID: 0}
     name: Win
     volume: 1
+    pitch: 1
+    loop: 0
+  - source: {fileID: 0}
+    clip: {fileID: 8300000, guid: eec6919d76fc69f4492467cc476b634d, type: 3}
+    group: {fileID: 0}
+    name: Jump
+    volume: 1.31
     pitch: 1
     loop: 0
 --- !u!1 &725895363

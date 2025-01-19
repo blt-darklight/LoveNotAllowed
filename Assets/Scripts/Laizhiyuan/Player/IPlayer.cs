@@ -7,6 +7,7 @@ using UnityEngine;
 /// </summary>
 public interface IPlayer
 {
+    PlayerDataSO dataTemplate { get; }
     PlayerDataSO playerData { get; }
 
     CameraController cameraController { get; }

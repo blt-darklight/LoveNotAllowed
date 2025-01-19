@@ -13,7 +13,7 @@ public class ColdJok : MonoBehaviour, ISceneItem
         if (!player.playerData.invincible)
         {
            
-            GameTimerTool.Instance.MakeTimer(() => player.playerData.moveSpeed, x =>
+            GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.moveSpeed, x =>
             {
                 player.playerData.moveSpeed = x;
             }, 1);
