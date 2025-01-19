@@ -19,7 +19,7 @@ public class BeWorried : MonoBehaviour, ISceneItem
             UIEffect ue = Instantiate(uIEffect.gameObject).GetComponent<UIEffect>();
             ue.transform.SetParent(GameObject.Find("EffectContainer").transform);
             ue.Effect(player.GetAnotherPlayer(),player);
-            player.playerData.playerState = PlayerState.Normal;
+            player.playerData.playerState = PlayerState.SpeedDown;
 
             GameTimerTool.Instance.MakeTimer(() => player.dataTemplate.moveSpeed, x =>
             {

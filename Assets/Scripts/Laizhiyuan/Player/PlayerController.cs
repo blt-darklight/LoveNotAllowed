@@ -104,11 +104,18 @@ public class PlayerController : MonoBehaviour ,IPlayer
         }
         if(playerData.playerState != PlayerState.Normal)
         {
-            int index = (int)playerData.playerState;
-            spriteEffects[index].SetActive(true);
+            if(playerData.playerState != PlayerState.SpeedDown){
+                int index = (int)playerData.playerState;
+                spriteEffects[index].SetActive(true);
+            }
+            else
+            {
+                animator.SetTrigger("SpeedDown");
+            }
         }
         else
         {
+            animator.SetTrigger("SpeedDownReset");
             for(int i = 0;i < spriteEffects.Count;i++)
             {
                 spriteEffects[i].SetActive(false);
@@ -120,6 +127,10 @@ public class PlayerController : MonoBehaviour ,IPlayer
         {
             AdditionalSpeed = Vector3.Distance(self,other) * AdditionalSpeedFactor;
             Mathf.Clamp(AdditionalSpeed,0,5);
+        }
+        else
+        {
+            Mathf.Lerp(AdditionalSpeed,0,Time.deltaTime);
         }
     }
     public void SetInputMapper(PlayerInputMapperSO inputMapper)
@@ -188,8 +199,8 @@ public static class PlayerControllerExtension
 public enum PlayerState 
 {
     SpeedUp = 0,
-    //SpeedDown,
     Stiff,
     Invincible,
-    Normal
+    Normal,
+    SpeedDown
 }
