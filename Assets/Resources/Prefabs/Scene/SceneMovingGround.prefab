@@ -146,8 +146,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   orientation: 0
   speed: 1
-  leftBound: 14.2
-  rightBound: 10.88
+  leftOrUpBound: 12.08
+  rightOrButtonBound: 5.04
 --- !u!1 &8992511158054090209
 GameObject:
   m_ObjectHideFlags: 0

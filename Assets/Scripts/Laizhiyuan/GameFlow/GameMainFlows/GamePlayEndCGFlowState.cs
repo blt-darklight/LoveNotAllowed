@@ -19,10 +19,11 @@ public class GamePlayEndCGFlowState : AbstractGameFlowStage
         if(timer > 5){
             if(Input.GetKeyDown(KeyCode.Space))
             {
-                SceneManager.LoadScene("GameStart");
                 GameMain.winPlayer = "";
                 GameMain.gameEnd = false;
+                SceneManager.LoadScene("GameStart");
                 GameFlowSystem.Instance.GetGameFlowGroup("MainFlow").EnterNext("Restart");
+                timer = 0;
             }
         }
     }

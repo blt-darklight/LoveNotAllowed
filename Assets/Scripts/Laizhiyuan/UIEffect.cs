@@ -20,7 +20,13 @@ public class UIEffect : MonoBehaviour
 
     public void Effect(IPlayer from,IPlayer to)
     {
-        transform.position = from.cameraController.GetComponent<Camera>().WorldToScreenPoint((from as PlayerController).transform.position);
+        //from.cameraController.GetComponent<Camera>()
+
+        Camera camera = from.cameraController.GetComponent<Camera>();
+
+		transform.position = camera.WorldToScreenPoint((from as PlayerController).transform.position);
+        //Debug.Log(transform.position);
+
         Camera targetCamera = to.cameraController.GetComponent<Camera>();
         Transform target =  (to as PlayerController).transform;
         Vector3 pos = targetCamera.WorldToScreenPoint(target.position);

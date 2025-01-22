@@ -33,22 +33,22 @@ public class GameFinishFlowStage : AbstractGameFlowStage
                 {
                     GameObject.Find("PlayerTarget").GetComponent<Animator>().enabled = true;
                     AudioManager.instance.Play("Win");
-                }
+				}
             }
-            else
-            {
-                if(Input.GetKeyDown(KeyCode.R))
-                {
-                    GameMain.gameEnd = false;
-                    GameMain.winPlayer = "";
-                    GameFlowSystem.Instance.GetGameFlowGroup("MainFlow").EnterNext();
-                }
-            }
+            //else
+            //{
+            //    if(Input.GetKeyDown(KeyCode.R))
+            //    {
+            //        GameMain.gameEnd = false;
+            //        GameMain.winPlayer = "";
+            //        GameFlowSystem.Instance.GetGameFlowGroup("MainFlow").EnterNext();
+            //    }
+            //}
         }
     }
 
     protected override void OnFlowExit()
     {
-
-    }
+		time = 0;
+	}
 }
