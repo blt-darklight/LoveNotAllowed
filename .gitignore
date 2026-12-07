@@ -70,3 +70,7 @@ crashlytics-build.properties
 
 .vscode/*
 
+
+# ==== portfolio mirror (12-07) ====
+/.idea/
+/截不到/
